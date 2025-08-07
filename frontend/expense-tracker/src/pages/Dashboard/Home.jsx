@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import DashboardLayout from "../../components/layout/DashboardLayout";
+import { useEffect, useState } from "react";
+import DashboardLayout from "../../components/Layout/DashboardLayout";
 
 import { LuHandCoins, LuWalletMinimal } from "react-icons/lu";
 import { IoMdCard } from "react-icons/io";

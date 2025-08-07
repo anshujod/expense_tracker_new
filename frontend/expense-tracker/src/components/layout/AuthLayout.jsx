@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 
 import CARD_2 from "../../assets/images/card2.png";
@@ -29,6 +28,7 @@ const AuthLayout = ({ children }) => {
         <img
           src={CARD_2}
           className="w-64 lg:w-[90%] absolute bottom-10 shadow-lg shadow-blue-400/15"
+          alt="Card illustration"
         />
       </div>
     </div>
@@ -49,6 +49,18 @@ const StatsInfoCard = ({ icon, label, value, color }) => {
       </div>
     </div>
   );
+};
+
+// ✅ PropTypes validation
+AuthLayout.propTypes = {
+  children: PropTypes.node.isRequired,
+};
+
+StatsInfoCard.propTypes = {
+  icon: PropTypes.node.isRequired,
+  label: PropTypes.string.isRequired,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  color: PropTypes.string.isRequired,
 };
 
 export default AuthLayout;

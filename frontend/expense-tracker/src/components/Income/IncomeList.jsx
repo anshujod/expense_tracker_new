@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import TransactionInfoCard from "../cards/TransactionInfoCard";
 import moment from "moment";
 import { LuDownload } from "react-icons/lu";
@@ -29,6 +29,20 @@ const IncomeList = ({ transactions, onDelete, onDownload }) => {
       </div>
     </div>
   );
+};
+
+IncomeList.propTypes = {
+  transactions: PropTypes.arrayOf(
+    PropTypes.shape({
+      _id: PropTypes.string.isRequired,
+      source: PropTypes.string.isRequired,
+      icon: PropTypes.string,
+      date: PropTypes.string.isRequired,
+      amount: PropTypes.number.isRequired,
+    })
+  ).isRequired,
+  onDelete: PropTypes.func.isRequired,
+  onDownload: PropTypes.func.isRequired,
 };
 
 export default IncomeList;

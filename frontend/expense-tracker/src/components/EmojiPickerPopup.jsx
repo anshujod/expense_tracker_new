@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import PropTypes from "prop-types";
 import EmojiPicker from "emoji-picker-react";
 import { LuImage, LuX } from "react-icons/lu";
 
@@ -30,7 +31,7 @@ const EmojiPickerPopup = ({ icon, onSelect }) => {
           >
             <LuX />
           </button>
-          
+
           <EmojiPicker
             open={isOpen}
             onEmojiClick={(emoji) => onSelect(emoji?.imageUrl || "")}
@@ -39,6 +40,12 @@ const EmojiPickerPopup = ({ icon, onSelect }) => {
       )}
     </div>
   );
+};
+
+// ✅ PropTypes validation
+EmojiPickerPopup.propTypes = {
+  icon: PropTypes.string,
+  onSelect: PropTypes.func.isRequired,
 };
 
 export default EmojiPickerPopup;

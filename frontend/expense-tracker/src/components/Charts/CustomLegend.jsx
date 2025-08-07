@@ -1,4 +1,5 @@
-import React from "react";
+
+import PropTypes from "prop-types";
 
 const CustomLegend = ({ payload }) => {
   return (
@@ -16,6 +17,15 @@ const CustomLegend = ({ payload }) => {
       ))}
     </div>
   );
+};
+
+CustomLegend.propTypes = {
+  payload: PropTypes.arrayOf(
+    PropTypes.shape({
+      color: PropTypes.string,
+      value: PropTypes.string,
+    })
+  ).isRequired,
 };
 
 export default CustomLegend;

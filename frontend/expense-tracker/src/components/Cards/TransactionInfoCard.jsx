@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from 'prop-types';
 import {
   LuUtensils,
   LuTrendingUp,
@@ -36,8 +36,10 @@ const TransactionInfoCard = ({
 
         <div className="flex items-center gap-2">
           {!hideDeleteBtn && (
-            <button className="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-            onClick={onDelete}>
+            <button
+              className="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+              onClick={onDelete}
+            >
               <LuTrash2 size={18} />
             </button>
           )}
@@ -56,4 +58,15 @@ const TransactionInfoCard = ({
   );
 };
 
+TransactionInfoCard.propTypes = {
+  icon: PropTypes.string,
+  title: PropTypes.string.isRequired,
+  date: PropTypes.string.isRequired,
+  amount: PropTypes.number.isRequired,
+  type: PropTypes.string.isRequired,
+  hideDeleteBtn: PropTypes.bool,
+  onDelete: PropTypes.func,
+};
+
 export default TransactionInfoCard;
+

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import CustomPieChart from "../charts/CustomPieChart";
 
 const COLORS = ["#875CF5", "#FA2C37", "#FF6900", "#4f39f6"];
@@ -17,8 +18,6 @@ const RecentIncomeWithChart = ({ data, totalIncome }) => {
 
   useEffect(() => {
     prepareChartData();
-
-    return () => {};
   }, [data]);
 
   return (
@@ -36,6 +35,16 @@ const RecentIncomeWithChart = ({ data, totalIncome }) => {
       />
     </div>
   );
+};
+
+RecentIncomeWithChart.propTypes = {
+  data: PropTypes.arrayOf(
+    PropTypes.shape({
+      source: PropTypes.string.isRequired,
+      amount: PropTypes.number.isRequired,
+    })
+  ).isRequired,
+  totalIncome: PropTypes.number.isRequired,
 };
 
 export default RecentIncomeWithChart;

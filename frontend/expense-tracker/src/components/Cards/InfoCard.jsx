@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from 'prop-types';
 
 const InfoCard = ({ icon, label, value, color }) => {
   return (
@@ -12,6 +12,13 @@ const InfoCard = ({ icon, label, value, color }) => {
       </div>
     </div>
   );
+};
+
+InfoCard.propTypes = {
+  icon: PropTypes.node.isRequired,
+  label: PropTypes.string.isRequired,
+  value: PropTypes.number.isRequired,
+  color: PropTypes.string.isRequired,
 };
 
 export default InfoCard;

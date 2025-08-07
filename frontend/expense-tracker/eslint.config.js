@@ -29,6 +29,7 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      'react/react-in-jsx-scope': 'off', // ✅ This disables the "React is not defined" error
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

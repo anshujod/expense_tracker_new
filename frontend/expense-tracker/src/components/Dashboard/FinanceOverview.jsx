@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import CustomPieChart from "../charts/CustomPieChart";
 
 const FinanceOverview = ({ totalBalance, totalIncome, totalExpense }) => {
@@ -25,6 +25,12 @@ const FinanceOverview = ({ totalBalance, totalIncome, totalExpense }) => {
       />
     </div>
   );
+};
+
+FinanceOverview.propTypes = {
+  totalBalance: PropTypes.number.isRequired,
+  totalIncome: PropTypes.number.isRequired,
+  totalExpense: PropTypes.number.isRequired,
 };
 
 export default FinanceOverview;

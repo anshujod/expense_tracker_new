@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import {
   PieChart,
   Pie,
@@ -9,8 +10,13 @@ import {
 import CustomLegend from "./CustomLegend";
 import CustomTooltip from "./CustomTooltip";
 
-const CustomPieChart = ({ data, label, totalAmount, showTextAnchor, colors }) => {
-
+const CustomPieChart = ({
+  data,
+  label,
+  totalAmount,
+  showTextAnchor,
+  colors,
+}) => {
   return (
     <ResponsiveContainer width="100%" height={380}>
       <PieChart>
@@ -25,7 +31,10 @@ const CustomPieChart = ({ data, label, totalAmount, showTextAnchor, colors }) =>
           labelLine={false}
         >
           {data.map((entry, index) => (
-            <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
+            <Cell
+              key={`cell-${index}`}
+              fill={colors[index % colors.length]}
+            />
           ))}
         </Pie>
         <Tooltip content={<CustomTooltip />} />
@@ -50,7 +59,7 @@ const CustomPieChart = ({ data, label, totalAmount, showTextAnchor, colors }) =>
               textAnchor="middle"
               fill="#333"
               fontSize="24px"
-              fontWeight="semi-bold"
+              fontWeight="600"
             >
               {totalAmount}
             </text>
@@ -59,6 +68,22 @@ const CustomPieChart = ({ data, label, totalAmount, showTextAnchor, colors }) =>
       </PieChart>
     </ResponsiveContainer>
   );
+};
+
+CustomPieChart.propTypes = {
+  data: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string,
+      amount: PropTypes.number,
+    })
+  ).isRequired,
+  label: PropTypes.string,
+  totalAmount: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.number,
+  ]),
+  showTextAnchor: PropTypes.bool,
+  colors: PropTypes.arrayOf(PropTypes.string).isRequired,
 };
 
 export default CustomPieChart;

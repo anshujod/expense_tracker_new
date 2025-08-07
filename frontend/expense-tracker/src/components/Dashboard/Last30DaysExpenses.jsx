@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import CustomBarChart from "../charts/CustomBarChart";
 import { prepareExpenseBarChartData } from "../../utils/helper";
 
@@ -6,8 +7,8 @@ const Last30DaysExpenses = ({ data }) => {
   const [chartData, setChartData] = useState([]);
 
   useEffect(() => {
-   const result = prepareExpenseBarChartData(data);
-   setChartData(result);
+    const result = prepareExpenseBarChartData(data);
+    setChartData(result);
 
     return () => {};
   }, [data]);
@@ -21,6 +22,18 @@ const Last30DaysExpenses = ({ data }) => {
       <CustomBarChart data={chartData} />
     </div>
   );
+};
+
+// ✅ Add prop validation
+Last30DaysExpenses.propTypes = {
+  data: PropTypes.arrayOf(
+    PropTypes.shape({
+      date: PropTypes.string.isRequired,
+      amount: PropTypes.number.isRequired,
+      category: PropTypes.string.isRequired,
+      // Add other fields if used in `prepareExpenseBarChartData`
+    })
+  ).isRequired,
 };
 
 export default Last30DaysExpenses;

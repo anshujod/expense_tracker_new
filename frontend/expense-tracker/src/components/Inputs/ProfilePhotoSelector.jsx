@@ -1,4 +1,5 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
+import PropTypes from "prop-types";
 import { LuUser, LuUpload, LuTrash } from "react-icons/lu";
 
 const ProfilePhotoSelector = ({ image, setImage }) => {
@@ -8,10 +9,7 @@ const ProfilePhotoSelector = ({ image, setImage }) => {
   const handleImageChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      // Update the image state
       setImage(file);
-
-      // Generate preview URL from the file
       const preview = URL.createObjectURL(file);
       setPreviewUrl(preview);
     }
@@ -39,7 +37,6 @@ const ProfilePhotoSelector = ({ image, setImage }) => {
       {!image ? (
         <div className="w-20 h-20 flex items-center justify-center bg-purple-100 rounded-full relative">
           <LuUser className="text-4xl text-primary" />
-
           <button
             type="button"
             className="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full absolute -bottom-1 -right-1"
@@ -66,6 +63,16 @@ const ProfilePhotoSelector = ({ image, setImage }) => {
       )}
     </div>
   );
+};
+
+// ✅ PropTypes validation
+ProfilePhotoSelector.propTypes = {
+  image: PropTypes.oneOfType([
+    PropTypes.instanceOf(File),
+    PropTypes.string,
+    PropTypes.object,
+  ]),
+  setImage: PropTypes.func.isRequired,
 };
 
 export default ProfilePhotoSelector;
