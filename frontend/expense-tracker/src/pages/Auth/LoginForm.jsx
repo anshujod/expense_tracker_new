@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import AuthLayout from "../../components/Layouts/AuthLayout";
+import AuthLayout from "../../components/layout/AuthLayout";
 import { Link, useNavigate } from "react-router-dom";
 import Input from "../../components/Inputs/Input";
 import { validateEmail } from "../../utils/helper";
